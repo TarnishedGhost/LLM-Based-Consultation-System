@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM Consultant</title>
+<style>body{font-family:Arial,sans-serif;background:#f4f6fb;margin:0}.wrap{max-width:900px;margin:40px auto;background:#fff;padding:28px;border-radius:18px;box-shadow:0 8px 30px #0001}textarea{width:100%;min-height:110px;padding:12px;font-size:16px}button{padding:12px 18px;border:0;background:#3155d4;color:white;border-radius:10px;cursor:pointer}.answer{white-space:pre-wrap;background:#eef2ff;padding:16px;border-radius:12px;margin-top:16px}.src{border-left:4px solid #3155d4;margin:12px 0;padding-left:12px}</style>
+</head><body><div class="wrap"><h1>Система консультацій на основі мовної моделі</h1><p>Демонстраційний прототип довідкової служби КПІ.</p><textarea id="q" placeholder="Напишіть питання..."></textarea><br><br><button onclick="ask()">Запитати</button><div id="out"></div></div>
+<script>
+async function ask(){const q=document.getElementById('q').value; const out=document.getElementById('out'); out.innerHTML='Обробка...'; const r=await fetch('/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question:q,top_k:4,use_llm:true})}); const data=await r.json(); out.innerHTML=`<div class="answer"><b>Відповідь (${data.mode})</b>\n${data.answer}</div>` + data.sources.map(s=>`<div class="src"><b>${s.title}</b><br>score: ${s.score}<br>${s.text}</div>`).join('');}
+</script></body></html>
